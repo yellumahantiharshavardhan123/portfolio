@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y. Harsha Vardhan — AI Engineer & CEO of E-MESG</title>
+    <meta name="description" content="Portfolio of Yellumahanti Harsha Vardhan — AI Engineer, Full-Stack Developer, and Founder & CEO of E-MESG. Building intelligent, secure, and scalable digital products.">
+    <meta name="keywords" content="AI Engineer, Full Stack Developer, E-MESG Founder, Python, TensorFlow, React, Harsha Vardhan">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'electric-blue': '#00bfff',
+                        'dark-bg': '#0f0f0f',
+                        'dark-card': '#1e1e1e',
+                        'dark-border': '#2c2c2c',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'particle': 'particle 20s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes glow {
+            from { 
+                box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+                border-color: rgba(0, 191, 255, 0.3);
+            }
+            to { 
+                box-shadow: 0 0 40px rgba(0, 191, 255, 0.8), 0 0 60px rgba(0, 191, 255, 0.4);
+                border-color: rgba(0, 191, 255, 0.8);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(0, 191, 255, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(0, 191, 255, 0.8), 0 0 80px rgba(0, 191, 255, 0.3);
+            }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes particle {
+            0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        .glassmorphism {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(44, 44, 44, 0.5);
+        }
+        
+        .glassmorphism-light {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .light .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .glow-border {
+            position: relative;
+        }
+        
+        .glow-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #00bfff, transparent, #00bfff);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .glow-border:hover::before {
+            opacity: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00bfff;
+            border-radius: 50%;
+            animation: particle linear infinite;
+        }
+        
+        .circuit-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #00bfff, transparent);
+            height: 1px;
+            animation: circuit 8s linear infinite;
+        }
+        
+        @keyframes circuit {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100vw); opacity: 0; }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .animate-on-scroll.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 191, 255, 0.3);
+        }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .project-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 191, 255, 0.4);
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: radial-gradient(circle, rgba(0, 191, 255, 0.3), transparent);
+            border-radius: 50%;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        /* Particle Background */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #00bfff;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0099cc;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-dark-bg text-white overflow-x-hidden">
+    <!-- Particle Background -->
+    <div class="particles-bg" id="particles"></div>
+    
+    <!-- Circuit Lines -->
+    <div class="fixed inset-0 pointer-events-none z-1">
+        <div class="circuit-line top-1/4 w-full" style="animation-delay: 0s;"></div>
+        <div class="circuit-line top-2/4 w-full" style="animation-delay: 3s;"></div>
+        <div class="circuit-line top-3/4 w-full" style="animation-delay: 6s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glassmorphism">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold text-electric-blue">
+                    Y. Harsha Vardhan
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-electric-blue transition-colors duration-300">Home</a>
+                    <a href="#about" class="hover:text-electric-blue transition-colors duration-300">About</a>
+                    <a href="#skills" class="hover:text-electric-blue transition-colors duration-300">Skills</a>
+                    <a href="#projects" class="hover:text-electric-blue transition-colors duration-300">Projects</a>
+                    <a href="#emesg-startup" class="hover:text-electric-blue transition-colors duration-300">E-MESG</a>
+                    <a href="#contact" class="hover:text-electric-blue transition-colors duration-300">Contact</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-lg glassmorphism hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                    <i class="fas fa-sun text-electric-blue"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10">
+        <div class="text-center animate-on-scroll">
+            <!-- Profile Photo with Glow Ring -->
+            <div class="mb-8 relative">
+                <div class="w-48 h-48 mx-auto rounded-full relative animate-pulse-glow">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-r from-electric-blue via-cyan-400 to-electric-blue animate-glow"></div>
+                    <div class="absolute inset-2 rounded-full bg-dark-bg flex items-center justify-center">
+                        <div class="w-40 h-40 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center text-6xl text-gray-300">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating particles around profile -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <div class="absolute top-4 left-4 w-2 h-2 bg-electric-blue rounded-full animate-float" style="animation-delay: 0s;"></div>
+                    <div class="absolute top-8 right-8 w-1 h-1 bg-cyan-400 rounded-full animate-float" style="animation-delay: 1s;"></div>
+                    <div class="absolute bottom-6 left-12 w-1.5 h-1.5 bg-electric-blue rounded-full animate-float" style="animation-delay: 2s;"></div>
+                    <div class="absolute bottom-12 right-6 w-1 h-1 bg-cyan-400 rounded-full animate-float" style="animation-delay: 3s;"></div>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-white via-electric-blue to-cyan-400 bg-clip-text text-transparent">
+                Yellumahanti<br>
+                <span class="text-electric-blue">Harsha Vardhan</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-2 font-light text-gray-300">AI Engineer • Full-Stack Developer • <span class="text-electric-blue font-semibold animate-pulse">Founder & CEO of E-MESG</span></p>
+            <p class="text-lg md:text-xl mb-2 text-electric-blue font-medium">"Innovating Intelligent Communication for the Future."</p>
+            <p class="text-base md:text-lg mb-8 text-gray-300 font-light">"Building the next-gen smart communication platform powered by AI."</p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button class="group px-8 py-4 glassmorphism rounded-full font-semibold text-electric-blue border border-electric-blue hover:bg-electric-blue hover:text-dark-bg transition-all duration-300 transform hover:scale-105 glow-border">
+                    <i class="fas fa-download mr-2 group-hover:animate-bounce"></i>View Resume
+                </button>
+                <button onclick="document.getElementById('emesg-startup').scrollIntoView({behavior: 'smooth'})" class="group px-8 py-4 bg-electric-blue text-dark-bg rounded-full font-semibold hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 animate-pulse-glow">
+                    <i class="fas fa-rocket mr-2 group-hover:animate-bounce"></i>Explore E-MESG
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">About Me</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll glassmorphism rounded-2xl p-8 glow-border">
+                    <p class="text-lg leading-relaxed mb-6 text-gray-300">
+                        B.Sc. Artificial Intelligence (2026) with expertise in AI/ML, full-stack development, databases, and cloud. Passionate about transforming ideas into intelligent digital experiences.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6 text-gray-300">
+                        Currently serving as <span class="text-electric-blue font-semibold">Founder & CEO of E-MESG</span>, focusing on next-generation AI-driven communication systems.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-8 text-gray-300">
+                        As the founder of E-MESG, I'm dedicated to revolutionizing communication through AI-powered solutions. My mission is to bridge the gap between cutting-edge technology and real-world applications.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fab fa-python text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">Python</p>
+                        </div>
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fas fa-brain text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">TensorFlow</p>
+                        </div>
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fab fa-react text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">React</p>
+                        </div>
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fas fa-fire text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">Firebase</p>
+                        </div>
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fas fa-database text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">SQL</p>
+                        </div>
+                        <div class="skill-card glassmorphism rounded-lg p-4 text-center hover:bg-electric-blue hover:bg-opacity-20 transition-all duration-300">
+                            <i class="fab fa-github text-3xl text-electric-blue mb-2"></i>
+                            <p class="text-sm">GitHub</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="glassmorphism rounded-2xl p-8 glow-border">
+                        <h3 class="text-2xl font-bold mb-6 text-electric-blue">Impact Metrics</h3>
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Projects Launched</span>
+                                <span class="font-bold text-electric-blue text-2xl">15+</span>
+                            </div>
+                            <div class="w-full bg-dark-border rounded-full h-2">
+                                <div class="bg-gradient-to-r from-electric-blue to-cyan-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Technologies Mastered</span>
+                                <span class="font-bold text-electric-blue text-2xl">20+</span>
+                            </div>
+                            <div class="w-full bg-dark-border rounded-full h-2">
+                                <div class="bg-gradient-to-r from-electric-blue to-cyan-400 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Certifications</span>
+                                <span class="font-bold text-electric-blue text-2xl">6</span>
+                            </div>
+                            <div class="w-full bg-dark-border rounded-full h-2">
+                                <div class="bg-gradient-to-r from-electric-blue to-cyan-400 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Years of Innovation</span>
+                                <span class="font-bold text-electric-blue text-2xl">2+</span>
+                            </div>
+                            <div class="w-full bg-dark-border rounded-full h-2">
+                                <div class="bg-gradient-to-r from-electric-blue to-cyan-400 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">Technical Arsenal</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Programming -->
+                <div class="skill-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-code text-4xl text-electric-blue mb-4"></i>
+                        <h3 class="text-xl font-bold text-electric-blue">Programming</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fab fa-python text-blue-400 mr-2"></i>Python</span>
+                            <span class="text-electric-blue font-bold">90%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fab fa-java text-red-400 mr-2"></i>Java</span>
+                            <span class="text-electric-blue font-bold">85%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-code text-green-400 mr-2"></i>C</span>
+                            <span class="text-electric-blue font-bold">80%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-database text-blue-400 mr-2"></i>SQL</span>
+                            <span class="text-electric-blue font-bold">88%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI/ML -->
+                <div class="skill-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-brain text-4xl text-electric-blue mb-4"></i>
+                        <h3 class="text-xl font-bold text-electric-blue">AI/ML</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-robot text-orange-400 mr-2"></i>TensorFlow</span>
+                            <span class="text-electric-blue font-bold">85%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-fire text-red-400 mr-2"></i>PyTorch</span>
+                            <span class="text-electric-blue font-bold">80%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-chart-line text-green-400 mr-2"></i>Scikit-learn</span>
+                            <span class="text-electric-blue font-bold">90%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-link text-purple-400 mr-2"></i>LangChain</span>
+                            <span class="text-electric-blue font-bold">75%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Web & Cloud -->
+                <div class="skill-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-cloud text-4xl text-electric-blue mb-4"></i>
+                        <h3 class="text-xl font-bold text-electric-blue">Web & Cloud</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fab fa-react text-cyan-400 mr-2"></i>React</span>
+                            <span class="text-electric-blue font-bold">88%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-fire text-orange-400 mr-2"></i>Firebase</span>
+                            <span class="text-electric-blue font-bold">85%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-database text-green-400 mr-2"></i>Supabase</span>
+                            <span class="text-electric-blue font-bold">82%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-video text-blue-400 mr-2"></i>WebRTC</span>
+                            <span class="text-electric-blue font-bold">78%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools -->
+                <div class="skill-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-tools text-4xl text-electric-blue mb-4"></i>
+                        <h3 class="text-xl font-bold text-electric-blue">Tools</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fab fa-github text-gray-400 mr-2"></i>GitHub</span>
+                            <span class="text-electric-blue font-bold">92%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-code text-blue-400 mr-2"></i>VS Code</span>
+                            <span class="text-electric-blue font-bold">95%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-sync text-green-400 mr-2"></i>Agile</span>
+                            <span class="text-electric-blue font-bold">80%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center"><i class="fas fa-cogs text-purple-400 mr-2"></i>SDLC</span>
+                            <span class="text-electric-blue font-bold">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">Featured Projects</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- RailVision -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-train text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">AI</span>
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">ML</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">RailVision</h3>
+                        <p class="text-sm text-gray-400 mb-4">AI Optimization System for Indian Railways</p>
+                        <p class="text-sm mb-4 text-gray-300">AI-powered real-time train routing & scheduling system using ML and OR-Tools for optimized railway operations.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">Python</span>
+                            <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">XGBoost</span>
+                            <span class="px-2 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded text-xs">CP-SAT</span>
+                        </div>
+                        <a href="https://rail-vision.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-electric-blue hover:text-cyan-400 transition-colors group">
+                            <i class="fas fa-external-link-alt mr-2 group-hover:animate-bounce"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- E-MESG -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-comments text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">Founder</span>
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">Live</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">E-MESG</h3>
+                        <p class="text-sm text-gray-400 mb-4">Smart Messaging Platform</p>
+                        <p class="text-sm mb-4 text-gray-300">Revolutionary messaging platform with real-time chat, AI integration, and advanced communication features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-orange-500 bg-opacity-20 text-orange-400 rounded text-xs">Firebase</span>
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">WebRTC</span>
+                            <span class="px-2 py-1 bg-cyan-500 bg-opacity-20 text-cyan-400 rounded text-xs">React</span>
+                        </div>
+                        <a href="https://www.emesg.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-electric-blue hover:text-cyan-400 transition-colors group">
+                            <i class="fas fa-external-link-alt mr-2 group-hover:animate-bounce"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- TripSafe -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-shield-alt text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">IoT</span>
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">Safety</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">TripSafe</h3>
+                        <p class="text-sm text-gray-400 mb-4">Tourist Safety Application</p>
+                        <p class="text-sm mb-4 text-gray-300">AI & IoT powered safety app for travelers with SOS alerts, safe zone notifications, and emergency assistance.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-red-500 bg-opacity-20 text-red-400 rounded text-xs">AI</span>
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">IoT</span>
+                            <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">React</span>
+                        </div>
+                        <a href="https://tripsafe-prototype.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-electric-blue hover:text-cyan-400 transition-colors group">
+                            <i class="fas fa-external-link-alt mr-2 group-hover:animate-bounce"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Amazon Web Scraper -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-chart-line text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">Automation</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">Amazon Web Scraper</h3>
+                        <p class="text-sm text-gray-400 mb-4">Real-time Price Tracker</p>
+                        <p class="text-sm mb-4 text-gray-300">Automated price tracking system with real-time notifications and comprehensive data visualization.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">Python</span>
+                            <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">BeautifulSoup</span>
+                            <span class="px-2 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded text-xs">Selenium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smart Environment IoT -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-leaf text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">IoT</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">Smart Environment IoT</h3>
+                        <p class="text-sm text-gray-400 mb-4">Environmental Automation</p>
+                        <p class="text-sm mb-4 text-gray-300">Sensor-based environmental monitoring and automation system for intelligent building management.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">IoT</span>
+                            <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">Arduino</span>
+                            <span class="px-2 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded text-xs">Python</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Chatbot -->
+                <div class="project-card glassmorphism rounded-2xl p-6 animate-on-scroll glow-border">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-robot text-4xl text-electric-blue"></i>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-electric-blue bg-opacity-20 text-electric-blue rounded text-xs">NLP</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-electric-blue">AI Chatbot</h3>
+                        <p class="text-sm text-gray-400 mb-4">LangChain + LLaMA</p>
+                        <p class="text-sm mb-4 text-gray-300">Context-aware NLP chatbot with advanced conversation capabilities and intelligent responses.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded text-xs">LangChain</span>
+                            <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">LLaMA</span>
+                            <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">NLP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-MESG Startup Section -->
+    <section id="emesg-startup" class="py-20 relative z-10 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-electric-blue rounded-full animate-pulse" style="animation-delay: 0s;"></div>
+            <div class="absolute top-1/3 right-1/3 w-1 h-1 bg-cyan-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-electric-blue rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-1 h-1 bg-cyan-400 rounded-full animate-pulse" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">My Startup — E-MESG</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+                <!-- E-MESG Logo/Text -->
+                <div class="mb-8">
+                    <div class="inline-block px-6 py-3 glassmorphism rounded-full animate-pulse-glow">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">E-MESG</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content Card -->
+            <div class="glassmorphism rounded-3xl p-8 md:p-12 animate-on-scroll glow-border relative overflow-hidden">
+                <!-- Subtle motion background -->
+                <div class="absolute inset-0 opacity-5">
+                    <div class="circuit-line top-1/4 w-full" style="animation-delay: 0s;"></div>
+                    <div class="circuit-line top-2/4 w-full" style="animation-delay: 4s;"></div>
+                    <div class="circuit-line top-3/4 w-full" style="animation-delay: 8s;"></div>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="grid md:grid-cols-3 gap-8 mb-12">
+                        <!-- About E-MESG -->
+                        <div class="md:col-span-1">
+                            <div class="glassmorphism rounded-2xl p-6 h-full glow-border hover:bg-electric-blue hover:bg-opacity-5 transition-all duration-300">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-lightbulb text-3xl text-electric-blue mr-3"></i>
+                                    <h3 class="text-xl font-bold text-electric-blue">About E-MESG</h3>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed">
+                                    E-MESG is a smart communication platform combining AI, privacy, and personalization. It enables intelligent chat, multilingual support, auto-location sharing, voice/video AI calls, and smart sorting — designed to redefine how people connect.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Role & Impact -->
+                        <div class="md:col-span-1">
+                            <div class="glassmorphism rounded-2xl p-6 h-full glow-border hover:bg-electric-blue hover:bg-opacity-5 transition-all duration-300">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-crown text-3xl text-electric-blue mr-3"></i>
+                                    <h3 class="text-xl font-bold text-electric-blue">Role & Impact</h3>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed">
+                                    As Founder & CEO, I lead product innovation, AI integration, and architecture design. I manage end-to-end development — from concept to MVP launch — collaborating with tech teams and partners to bring futuristic messaging to reality.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Achievements -->
+                        <div class="md:col-span-1">
+                            <div class="glassmorphism rounded-2xl p-6 h-full glow-border hover:bg-electric-blue hover:bg-opacity-5 transition-all duration-300">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-trophy text-3xl text-electric-blue mr-3"></i>
+                                    <h3 class="text-xl font-bold text-electric-blue">Achievements</h3>
+                                </div>
+                                <div class="space-y-3 text-gray-300">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-electric-blue mr-2 mt-1 text-sm"></i>
+                                        <span class="text-sm">Launched official website & MVP with Chief Guest Dr. Gowthami Latha (Andhra University)</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-electric-blue mr-2 mt-1 text-sm"></i>
+                                        <span class="text-sm">Built 40+ AI-powered features and real-time chat infrastructure</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-check-circle text-electric-blue mr-2 mt-1 text-sm"></i>
+                                        <span class="text-sm">MVP live on www.emesg.in</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                        <a href="https://www.emesg.in" target="_blank" rel="noopener noreferrer" class="group px-8 py-4 glassmorphism rounded-full font-semibold text-electric-blue border border-electric-blue hover:bg-electric-blue hover:text-dark-bg transition-all duration-300 transform hover:scale-105 glow-border text-center">
+                            <i class="fas fa-globe mr-2 group-hover:animate-bounce"></i>Visit Official Website
+                        </a>
+                        <a href="https://emesg-mvp-sc.web.app" target="_blank" rel="noopener noreferrer" class="group px-8 py-4 bg-electric-blue text-dark-bg rounded-full font-semibold hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 animate-pulse-glow text-center">
+                            <i class="fas fa-play mr-2 group-hover:animate-bounce"></i>View MVP Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="py-20 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">Certifications</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fab fa-google text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">Google AI</h3>
+                    <p class="text-sm text-gray-400">Machine Learning & AI Fundamentals</p>
+                </div>
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fab fa-python text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">IBM Python</h3>
+                    <p class="text-sm text-gray-400">Python for Data Science & AI</p>
+                </div>
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fas fa-project-diagram text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">Accenture</h3>
+                    <p class="text-sm text-gray-400">Project Management</p>
+                </div>
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fab fa-aws text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">AWS Cloud</h3>
+                    <p class="text-sm text-gray-400">Cloud Computing Fundamentals</p>
+                </div>
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fas fa-chart-bar text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">Power BI</h3>
+                    <p class="text-sm text-gray-400">Data Visualization & Analytics</p>
+                </div>
+                <div class="glassmorphism rounded-2xl p-6 text-center animate-on-scroll glow-border hover:bg-electric-blue hover:bg-opacity-10 transition-all duration-300">
+                    <i class="fas fa-code text-4xl text-electric-blue mb-4"></i>
+                    <h3 class="font-bold mb-2 text-electric-blue">JPMorgan Chase</h3>
+                    <p class="text-sm text-gray-400">Software Engineering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Timeline -->
+    <section class="py-20 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">Key Achievements</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-electric-blue to-cyan-400"></div>
+                
+                <div class="space-y-12">
+                    <div class="flex items-center animate-on-scroll">
+                        <div class="flex-1 text-right pr-8">
+                            <div class="glassmorphism rounded-xl p-6 glow-border">
+                                <h3 class="text-xl font-bold mb-2 text-electric-blue">E-MESG Official Launch</h3>
+                                <p class="text-gray-400">Collaborated with Dr. Gowthami Latha to launch revolutionary messaging platform</p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot w-6 h-6 bg-electric-blue rounded-full relative z-10 animate-pulse-glow"></div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <div class="flex items-center animate-on-scroll">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="timeline-dot w-6 h-6 bg-electric-blue rounded-full relative z-10 animate-pulse-glow"></div>
+                        <div class="flex-1 text-left pl-8">
+                            <div class="glassmorphism rounded-xl p-6 glow-border">
+                                <h3 class="text-xl font-bold mb-2 text-electric-blue">Smart India Hackathon 2025</h3>
+                                <p class="text-gray-400">Participant in India's largest innovation challenge</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center animate-on-scroll">
+                        <div class="flex-1 text-right pr-8">
+                            <div class="glassmorphism rounded-xl p-6 glow-border">
+                                <h3 class="text-xl font-bold mb-2 text-electric-blue">Full-Stack Solo Deployment</h3>
+                                <p class="text-gray-400">Successfully built and deployed multiple applications independently</p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot w-6 h-6 bg-electric-blue rounded-full relative z-10 animate-pulse-glow"></div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <div class="flex items-center animate-on-scroll">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="timeline-dot w-6 h-6 bg-electric-blue rounded-full relative z-10 animate-pulse-glow"></div>
+                        <div class="flex-1 text-left pl-8">
+                            <div class="glassmorphism rounded-xl p-6 glow-border">
+                                <h3 class="text-xl font-bold mb-2 text-electric-blue">HTML/CSS Hackathon Award</h3>
+                                <p class="text-gray-400">UI Design recognition by ADHOC CEO for outstanding work</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-electric-blue to-cyan-400 bg-clip-text text-transparent">Let's Connect</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-cyan-400 mx-auto mb-8"></div>
+                <p class="text-xl text-gray-300">Ready to innovate together? Let's build the future.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="animate-on-scroll">
+                    <div class="glassmorphism rounded-2xl p-8 glow-border">
+                        <h3 class="text-2xl font-bold mb-6 text-electric-blue">Get In Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center text-gray-300 hover:text-electric-blue transition-colors">
+                                <i class="fas fa-envelope text-xl mr-4 text-electric-blue"></i>
+                                <span>yellumahantiharshavardhan@gmail.com</span>
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <i class="fas fa-map-marker-alt text-xl mr-4 text-electric-blue"></i>
+                                <span>Visakhapatnam, India</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-linkedin text-xl mr-4 text-electric-blue"></i>
+                                <a href="https://linkedin.com/in/harshavardhan" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-electric-blue transition-colors">LinkedIn Profile</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-github text-xl mr-4 text-electric-blue"></i>
+                                <a href="https://github.com/yellumahantiharshavardhan123" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-electric-blue transition-colors">GitHub Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <form id="contact-form" class="glassmorphism rounded-2xl p-8 glow-border">
+                        <div class="space-y-6">
+                            <div class="relative">
+                                <label for="name" class="block text-electric-blue mb-2 font-medium">Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-dark-card border border-dark-border text-white placeholder-gray-500 focus:outline-none focus:border-electric-blue focus:ring-2 focus:ring-electric-blue focus:ring-opacity-50 transition-all duration-300">
+                            </div>
+                            <div class="relative">
+                                <label for="email" class="block text-electric-blue mb-2 font-medium">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-dark-card border border-dark-border text-white placeholder-gray-500 focus:outline-none focus:border-electric-blue focus:ring-2 focus:ring-electric-blue focus:ring-opacity-50 transition-all duration-300">
+                            </div>
+                            <div class="relative">
+                                <label for="message" class="block text-electric-blue mb-2 font-medium">Message</label>
+                                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-dark-card border border-dark-border text-white placeholder-gray-500 focus:outline-none focus:border-electric-blue focus:ring-2 focus:ring-electric-blue focus:ring-opacity-50 transition-all duration-300 resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-electric-blue to-cyan-400 text-dark-bg rounded-lg font-semibold hover:from-cyan-400 hover:to-electric-blue transition-all duration-300 transform hover:scale-105 animate-pulse-glow">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 relative z-10 border-t border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <p class="text-gray-400">© 2025 Yellumahanti Harsha Vardhan | Designed & Developed with <span class="text-electric-blue">💙</span> in India</p>
+                    <p class="text-sm text-gray-500 mt-1"><span class="text-electric-blue font-semibold">Founder & CEO — E-MESG</span> | Innovating Smart Communication with AI</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://github.com/yellumahantiharshavardhan123" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-electric-blue transition-colors transform hover:scale-110">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/harshavardhan" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-electric-blue transition-colors transform hover:scale-110">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="mailto:yellumahantiharshavardhan@gmail.com" class="text-gray-400 hover:text-electric-blue transition-colors transform hover:scale-110">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll to Top Button -->
+        <button id="scroll-top" class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-r from-electric-blue to-cyan-400 text-dark-bg rounded-full shadow-lg hover:from-cyan-400 hover:to-electric-blue transition-all duration-300 transform hover:scale-110 opacity-0 invisible animate-pulse-glow">
+            <i class="fas fa-arrow-up text-lg"></i>
+        </button>
+    </footer>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('light');
+            const icon = themeToggle.querySelector('i');
+            if (html.classList.contains('light')) {
+                icon.className = 'fas fa-moon text-electric-blue';
+                document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                document.body.style.color = '#333';
+            } else {
+                icon.className = 'fas fa-sun text-electric-blue';
+                document.body.style.background = '#0f0f0f';
+                document.body.style.color = '#fff';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'invisible');
+                scrollTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'invisible');
+                scrollTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            
+            // Create mailto link
+            const subject = `Portfolio Contact from ${name}`;
+            const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+            const mailtoLink = `mailto:yellumahantiharshavardhan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Open email client
+            window.open(mailtoLink, '_blank');
+            
+            // Show success message
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Message Sent!';
+            submitBtn.style.background = 'linear-gradient(to right, #10b981, #059669)';
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = 'linear-gradient(to right, #00bfff, #00bfff)';
+                this.reset();
+            }, 3000);
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Add floating animation to skill cards
+        document.querySelectorAll('.skill-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Add stagger animation to project cards
+        document.querySelectorAll('.project-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(30, 30, 30, 0.95)';
+            } else {
+                nav.style.background = 'rgba(30, 30, 30, 0.7)';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9904a2e76126ca8c',t:'MTc2MDc1NDg2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
